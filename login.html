@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeHealth Patient Portal Login & Registration. Secure access to your health history, schedules, and virtual care consultations.">
+    <title>WeHealth | Access Portal</title>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome for portal icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-screen">
+        
+        <!-- Left Side: Branding and Marketing Panel (Hidden on Mobile) -->
+        <div class="login-visual-side">
+            <!-- Brand Logo -->
+            <a href="index.html" class="logo" style="color: #FFFFFF;">
+                <div class="logo-icon" style="background-color: #FFFFFF; color: var(--color-accent-bg);">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <span>WeHealth</span>
+            </a>
+
+            <!-- Welcome Visual text -->
+            <div class="login-visual-content">
+                <h1 class="login-visual-title">Welcome to Your Health Hub</h1>
+                <p class="login-visual-text">Access your personal health profile, check upcoming appointments, message your primary doctor, and view clinic diagnostics laboratory results securely from anywhere.</p>
+            </div>
+
+            <!-- Footer indicator in visual panel -->
+            <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-shield-halved" style="color: #14B8A6; font-size: 1rem;"></i>
+                <span>HIPAA Compliant & Secure Portal Connection</span>
+            </div>
+        </div>
+
+        <!-- Right Side: Forms Panel (Always Visible) -->
+        <div class="login-form-side">
+            <div class="login-form-container">
+                
+                <!-- Logo fallback for Mobile sizes -->
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <a href="index.html" class="logo" style="margin-bottom: 0;">
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <span>WeHealth</span>
+                    </a>
+                    <a href="index.html" class="form-link" style="font-size: 0.9rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-house"></i> Back Home
+                    </a>
+                </div>
+
+                <!-- Tab toggles for Login / Register -->
+                <div class="login-header-nav">
+                    <button class="login-nav-btn active" id="btn-tab-login" aria-controls="box-login" aria-selected="true">Sign In</button>
+                    <button class="login-nav-btn" id="btn-tab-register" aria-controls="box-register" aria-selected="false">Create Account</button>
+                </div>
+
+                <!-- Sign In Form Box -->
+                <div class="form-box active" id="box-login">
+                    <form action="#" onsubmit="event.preventDefault(); alert('Login successful!'); window.location.href='index.html';">
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="login-email" class="form-label">Email Address</label>
+                            <input type="email" id="login-email" class="form-input" placeholder="e.g., alex@domain.com" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-options" style="margin-bottom: 28px;">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="checkbox-input" checked>
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="form-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 28px;">Sign In</button>
+                    </form>
+                </div>
+
+                <!-- Register Form Box -->
+                <div class="form-box" id="box-register">
+                    <form action="#" onsubmit="event.preventDefault(); alert('Registration successful! Welcome to WeHealth.'); window.location.href='index.html';">
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label for="reg-name" class="form-label">Full Name</label>
+                            <input type="text" id="reg-name" class="form-input" placeholder="e.g., Alex Johnson" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label for="reg-email" class="form-label">Email Address</label>
+                            <input type="email" id="reg-email" class="form-input" placeholder="e.g., alex@domain.com" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label for="reg-password" class="form-label">Create Password</label>
+                            <input type="password" id="reg-password" class="form-input" placeholder="Minimum 8 characters" minlength="8" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 24px;">
+                            <label class="checkbox-label" style="align-items: flex-start;">
+                                <input type="checkbox" class="checkbox-input" style="margin-top: 3px;" required>
+                                <span style="font-size: 0.8rem; line-height: 1.4;">I agree to the <a href="#" class="form-link">Terms of Service</a> and consent to the secure handling of my wellness records.</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 28px;">Register Account</button>
+                    </form>
+                </div>
+
+                <!-- Footer support notification -->
+                <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; line-height: 1.5;">
+                    Need help accessing your patient records?<br>
+                    Contact support at <a href="tel:1-800-934-3258" class="form-link" style="font-weight: 700;">1-800-WEHEALTH</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toggle logic script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabLogin = document.getElementById('btn-tab-login');
+            const tabRegister = document.getElementById('btn-tab-register');
+            const boxLogin = document.getElementById('box-login');
+            const boxRegister = document.getElementById('box-register');
+
+            const switchTab = (mode) => {
+                if (mode === 'register') {
+                    tabLogin.classList.remove('active');
+                    tabLogin.setAttribute('aria-selected', 'false');
+                    tabRegister.classList.add('active');
+                    tabRegister.setAttribute('aria-selected', 'true');
+                    boxLogin.classList.remove('active');
+                    boxRegister.classList.add('active');
+                } else {
+                    tabRegister.classList.remove('active');
+                    tabRegister.setAttribute('aria-selected', 'false');
+                    tabLogin.classList.add('active');
+                    tabLogin.setAttribute('aria-selected', 'true');
+                    boxRegister.classList.remove('active');
+                    boxLogin.classList.add('active');
+                }
+            };
+
+            tabLogin.addEventListener('click', () => switchTab('login'));
+            tabRegister.addEventListener('click', () => switchTab('register'));
+
+            // Support direct query parameters, e.g. login.html?mode=register
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('mode') === 'register') {
+                switchTab('register');
+            }
+        });
+    </script>
+</body>
+</html>

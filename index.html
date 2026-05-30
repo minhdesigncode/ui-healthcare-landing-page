@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeHealth Clinic & Telemedicine - Empowering Health and Wellness. Find specialists, schedule clinic appointments, and connect with live doctors online.">
+    <meta name="keywords" content="Healthcare, Wellness, Telemedicine, Online Doctors, Clinic Booking, Medical Checkup, WeHealth">
+    <title>WeHealth | Empowering Health and Wellness</title>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome for medical and user interface icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <span>WeHealth</span>
+            </a>
+
+            <nav class="nav-menu-wrapper">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#facilities" class="nav-link">Facilities & Services</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#news" class="nav-link">Latest News</a></li>
+                    <li><a href="#" class="nav-link">Career</a></li>
+                    <li><a href="#" class="nav-link">Patients and Visitors</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions" style="display: flex; align-items: center;">
+                <a href="login.html" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;" id="btn-nav-login">LOGIN</a>
+            </div>
+
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="section hero" id="home">
+            <div class="container">
+                <div class="hero-wrapper">
+                    <!-- Left Column -->
+                    <div class="hero-content">
+                        <div class="hero-tag">WeHealth Clinic & Care</div>
+                        <h1 class="hero-title">Empowering <span class="highlight">Health</span> and Wellness</h1>
+                        <p class="hero-desc">Your trusted partner in advanced clinic care and direct video consultations. Reaching your health goals with experienced medical professionals, 24/7.</p>
+                        <div class="hero-actions">
+                            <a href="#facilities" class="btn btn-primary">Our Facilities</a>
+                            <a href="#about" class="btn btn-secondary">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div class="hero-visual">
+                        <div class="doctor-portrait-wrapper">
+                            <img src="doctor_hero.png" alt="Dr. Sarah Chyu, MD - Chief Medical Consultant at WeHealth" class="doctor-portrait-image">
+                        </div>
+                        <!-- Floating Live Status Badge -->
+                        <div class="doctor-status-badge">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Live Doctors Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integrated Scheduling Bar -->
+        <section class="scheduling-container" aria-label="Appointment Scheduler">
+            <div class="container">
+                <div class="scheduling-bar">
+                    <!-- Dropdown 1 -->
+                    <div class="schedule-group">
+                        <label for="select-hospital" class="schedule-label">Hospital Location</label>
+                        <select id="select-hospital" class="schedule-select">
+                            <option value="Main Medical Center">Main Medical Center (HQ)</option>
+                            <option value="Downtown Health Hub">Downtown Health Hub</option>
+                            <option value="Westside Clinic">Westside Family Clinic</option>
+                        </select>
+                    </div>
+
+                    <!-- Dropdown 2 -->
+                    <div class="schedule-group">
+                        <label for="select-specialist" class="schedule-label">Specialist Area</label>
+                        <select id="select-specialist" class="schedule-select">
+                            <option value="General Practice">General Practice / Consult</option>
+                            <option value="Cardiology Specialist">Cardiology Department</option>
+                            <option value="Dental Clinic">Dental Specialist Clinic</option>
+                            <option value="Diagnostics Lab">Laboratory Diagnostics</option>
+                        </select>
+                    </div>
+
+                    <!-- Dropdown 3 -->
+                    <div class="schedule-group">
+                        <label for="select-doctor" class="schedule-label">Select Doctor</label>
+                        <select id="select-doctor" class="schedule-select">
+                            <option value="Dr. Sarah Chyu, MD">Dr. Sarah Chyu, MD</option>
+                            <option value="Dr. E. Thorne, Specialist">Dr. E. Thorne, FACP</option>
+                            <option value="Dr. Alan Miller, DDS">Dr. Alan Miller, DDS</option>
+                        </select>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button class="schedule-btn" id="btn-schedule-search" aria-label="Search Appointment Availability">
+                        <i class="fa-solid fa-magnifying-glass" style="font-size: 1.2rem;"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities & Vertical Tab Selection Section -->
+        <section class="section facilities" id="facilities">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Facilities and Services</h2>
+                    <p>Access high-quality clinical setups and specialized treatment pathways tailored around diagnostic accuracy and patient comfort.</p>
+                </div>
+
+                <div class="facilities-layout">
+                    <!-- Left Tab Selection Menu -->
+                    <div class="facilities-tabs">
+                        <button class="tab-btn active" data-tab="medical-checkup">
+                            <span>Medical Check Up</span>
+                            <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                        </button>
+                        <button class="tab-btn" data-tab="dental-clinic">
+                            <span>Dental Specialist Clinic</span>
+                            <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                        </button>
+                        <button class="tab-btn" data-tab="laboratory">
+                            <span>Laboratory</span>
+                            <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                        </button>
+                        <button class="tab-btn" data-tab="pharmacy">
+                            <span>Pharmacy</span>
+                            <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                        </button>
+                        <button class="tab-btn" data-tab="radiology">
+                            <span>Radiology</span>
+                            <i class="fa-solid fa-chevron-right tab-arrow"></i>
+                        </button>
+                    </div>
+
+                    <!-- Right Display Card Container -->
+                    <div class="facility-preview-card" id="facility-preview-card">
+                        <div class="facility-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Comprehensive Medical Check Up" id="facility-image" class="facility-image">
+                        </div>
+                        <div class="facility-info">
+                            <h3 class="facility-title" id="facility-title">Comprehensive Medical Check Up</h3>
+                            <p id="facility-desc">Assess your overall health with our advanced, personalized screening packages designed to detect risk factors early and promote longevity.</p>
+                        </div>
+                        <div>
+                            <a href="#" class="facility-learn-more">
+                                <span>Learn More</span>
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alternating Portrait Content Block -->
+        <section class="section about-block" id="about">
+            <div class="container alternating-block">
+                <!-- Left Visual (Stylyzed portrait) -->
+                <div class="alternating-visual">
+                    <img src="doctor_telemedicine.png" alt="Telemedicine Video Call with Dr. E. Thorne" class="alternating-image">
+                </div>
+                
+                <!-- Right Text Block -->
+                <div class="alternating-info">
+                    <div class="hero-tag" style="background-color: var(--color-light-tint); color: var(--color-primary-hover);">24/7 Diagnostics</div>
+                    <h2 class="alternating-title">Connect with a Doctor Anytime & Anywhere</h2>
+                    <p>Consult instantly with certified healthcare professionals via video calls. Share reports, request prescriptions, and discuss health queries securely in real-time, eliminating travel times and clinics queues.</p>
+                    <div>
+                        <a href="#" class="btn btn-primary">Consult Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dark Trust Ribbon -->
+        <section class="trust-ribbon" aria-label="Quality Trust Statement">
+            <div class="container trust-content">
+                <h3 class="trust-text">Trust We Support to be your partner in health and wellness.</h3>
+                <a href="#" class="btn btn-white">Our Quality Pledge</a>
+            </div>
+        </section>
+
+        <!-- Latest News & Articles Grid -->
+        <section class="section news" id="news">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Latest News</h2>
+                    <p>Stay informed with medical announcements, nutrition tutorials, and clinical tips straight from our experienced medical teams.</p>
+                </div>
+
+                <div class="news-grid">
+                    <!-- Article Card 1 -->
+                    <article class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80" alt="Hospital Room Screening" class="news-image">
+                        </div>
+                        <div class="news-content">
+                            <div>
+                                <span class="news-meta">May 28, 2026 &bull; Diagnostics</span>
+                                <h3 class="news-title">Understanding the Importance of Annual Health Screenings</h3>
+                            </div>
+                            <div>
+                                <a href="#" class="news-link">
+                                    <span>Continue Reading</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article Card 2 -->
+                    <article class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80" alt="Doctor Holding Tablet" class="news-image">
+                        </div>
+                        <div class="news-content">
+                            <div>
+                                <span class="news-meta">May 20, 2026 &bull; Telehealth</span>
+                                <h3 class="news-title">Telehealth: Revolutionizing Patient Care and Diagnostics</h3>
+                            </div>
+                            <div>
+                                <a href="#" class="news-link">
+                                    <span>Continue Reading</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article Card 3 -->
+                    <article class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Apple and Stethoscope" class="news-image">
+                        </div>
+                        <div class="news-content">
+                            <div>
+                                <span class="news-meta">May 12, 2026 &bull; Health Tips</span>
+                                <h3 class="news-title">Top 5 Daily Wellness Habits for a Healthier Heart</h3>
+                            </div>
+                            <div>
+                                <a href="#" class="news-link">
+                                    <span>Continue Reading</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo footer-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <span>WeHealth</span>
+                </a>
+                <p class="footer-desc">Providing high-standard clinical care, specialized diagnostic profiles, and instant online virtual consultations. Dedicated to your wellness, anytime.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#facilities" class="footer-link">Medical Checkups</a></li>
+                    <li><a href="#facilities" class="footer-link">Dental Clinics</a></li>
+                    <li><a href="#facilities" class="footer-link">Diagnostic Labs</a></li>
+                    <li><a href="#facilities" class="footer-link">Radiology Scans</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Organization</h4>
+                <ul class="footer-links">
+                    <li><a href="#about" class="footer-link">About WeHealth</a></li>
+                    <li><a href="#" class="footer-link">Specialist Careers</a></li>
+                    <li><a href="#" class="footer-link">Patient Information</a></li>
+                    <li><a href="#news" class="footer-link">Articles & News</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Support Helpline</h4>
+                <p style="font-size: 0.9rem; color: #FFFFFF; font-weight: 700; margin-bottom: 8px;">1-800-WEHEALTH</p>
+                <p style="font-size: 0.8rem; line-height: 1.4;">If you are experiencing a life-threatening medical emergency, please dial your local emergency services (911/112) immediately.</p>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 WeHealth Inc. All rights reserved.</p>
+            <div style="display: flex; gap: 24px;">
+                <a href="#" class="footer-link" style="font-size: 0.85rem;">Privacy Policy</a>
+                <a href="#" class="footer-link" style="font-size: 0.85rem;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
