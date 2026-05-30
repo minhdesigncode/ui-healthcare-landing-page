@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeHealth Physician Portal and Patient Management Dashboard. Access patient lists, track order statuses, and enroll new patients in support programs.">
+    <title>WeHealth | Physician Portal</title>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome for portal icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Portal Header -->
+    <header class="dashboard-header">
+        <div class="dash-logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <span>WeHealth</span>
+            <span class="dash-logo-subtitle">Physician Portal</span>
+        </div>
+
+        <div class="dash-nav-right">
+            <a href="#" class="dash-nav-link">Help and Resources</a>
+            <div class="country-selector">
+                <i class="fa-solid fa-lock" style="font-size: 0.8rem; color: var(--color-primary);"></i>
+                <span>Australia</span>
+            </div>
+            <div class="user-profile-menu">
+                <span class="user-name">Dr. Henry</span>
+                <div class="user-avatar" title="User Profile: PJ">PJ</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="dash-container">
+        
+        <!-- All Programs Overview (Top Stats Bar) -->
+        <section aria-label="Programs Overview">
+            <h2 class="dash-section-title">All Programs Overview</h2>
+            <div class="metrics-row">
+                <!-- Card 1 -->
+                <div class="metric-widget">
+                    <div class="metric-icon-circle bg-purple">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-val">3</span>
+                        <span class="metric-lbl">Active Programs</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="metric-widget">
+                    <div class="metric-icon-circle bg-teal">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-val">48</span>
+                        <span class="metric-lbl">Active Patients</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="metric-widget">
+                    <div class="metric-icon-circle bg-orange">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-val">2</span>
+                        <span class="metric-lbl">Pending Approvals</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="metric-widget">
+                    <div class="metric-icon-circle bg-yellow">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-val">5</span>
+                        <span class="metric-lbl">Pending Confirmations</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product & Program Selection Controller -->
+        <section class="controller-widget" aria-label="Selection Filters">
+            <div class="controller-header-row">
+                <h3 class="font-heading" style="font-size: 1.1rem; color: var(--text-primary);">Product & Program Selection</h3>
+                <button class="collapse-btn" id="btn-toggle-info">
+                    <span>Show less</span>
+                    <i class="fa-solid fa-chevron-up"></i>
+                </button>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="controller-filters">
+                <div class="filter-badge">
+                    <span class="filter-badge-label">PRODUCT</span>
+                    <select class="filter-badge-select" id="select-product">
+                        <option value="Keytruda">Keytruda (Pembrolizumab)</option>
+                        <option value="Opdivo">Opdivo (Nivolumab)</option>
+                        <option value="Lenvima">Lenvima (Lenvatinib)</option>
+                    </select>
+                </div>
+                
+                <div class="filter-badge">
+                    <span class="filter-badge-label">PROGRAM</span>
+                    <select class="filter-badge-select" id="select-program">
+                        <option value="Oncology Support AU">Oncology Support AU</option>
+                        <option value="Immunotherapy Access">Immunotherapy Access Program</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Styled Eligibility Rules Box -->
+            <div class="info-alert-box" id="info-alert-box">
+                <i class="fa-solid fa-circle-info" style="margin-right: 6px;"></i>
+                <strong>Program Guidelines:</strong> Co-pay assistance eligibility rules apply for <em>Keytruda</em> under the <em>Oncology Support AU</em> registry. Ensure all pathology confirmation profiles are uploaded within 7 days of treatment confirmation.
+            </div>
+        </section>
+
+        <!-- My Patient List (Table card) -->
+        <section class="patient-list-card" aria-label="Patient Registry">
+            <div class="table-controls-row">
+                <h3 class="font-heading" style="font-size: 1.2rem; color: var(--text-primary); margin-bottom: 0;">My Patient List</h3>
+                
+                <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                    <!-- Search Input -->
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon-decor"></i>
+                        <input type="text" class="search-input-field" id="search-patients" placeholder="Search by Patient Name or ID..." aria-label="Search patients">
+                    </div>
+
+                    <!-- Status Filter Dropdown -->
+                    <select class="table-filter-select" id="filter-status" aria-label="Filter by Status">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="pending">Pending</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                    <!-- Enroll button -->
+                    <button class="btn btn-primary" style="padding: 10px 22px; font-size: 0.9rem;" onclick="alert('Patient enrollment workflow initiated.');">+ Enroll Patient</button>
+                </div>
+            </div>
+
+            <!-- Responsive Data Table -->
+            <div class="patient-table-wrapper">
+                <table class="patient-data-table" id="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Patient <span style="font-size: 0.75rem; opacity: 0.6; margin-left: 2px;">↑↓</span></th>
+                            <th>Patient Status</th>
+                            <th>Current Order Status</th>
+                            <th>Cycle</th>
+                            <th>Total Units</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1 -->
+                        <tr class="patient-row" data-status="active" data-name="Emily Smith">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">ES</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">Emily Smith</a>
+                                        <span class="patient-meta">P-1024 • Female • 12/04/1982</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-active">Active</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-completed">Completed</span>
+                            </td>
+                            <td>3</td>
+                            <td>120 Units</td>
+                            <td style="text-align: right;">
+                                <button class="btn-table-action btn-table-action-primary" onclick="alert('Reorder placed for Emily Smith.');">Reorder</button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2 -->
+                        <tr class="patient-row" data-status="pending" data-name="John Miller">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">JM</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">John Miller</a>
+                                        <span class="patient-meta">P-1085 • Male • 05/11/1975</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-pending">Pending</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-pending-treatment">Pending Treatment</span>
+                            </td>
+                            <td>1</td>
+                            <td>60 Units</td>
+                            <td style="text-align: right;">
+                                <button class="btn-table-action btn-table-action-outline" onclick="alert('Initial order placement screen loaded.');">Place Initial Order</button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3 -->
+                        <tr class="patient-row" data-status="active" data-name="Alice Davis">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">AD</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">Alice Davis</a>
+                                        <span class="patient-meta">P-1120 • Female • 22/09/1990</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-active">Active</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-pending-approval">Pending Approval</span>
+                            </td>
+                            <td>2</td>
+                            <td>90 Units</td>
+                            <td style="text-align: right;">
+                                <a href="#" class="view-order-link" onclick="event.preventDefault(); alert('Redirecting to Active Order details...');">
+                                    <span>View Active Order</span>
+                                    <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4 -->
+                        <tr class="patient-row" data-status="inactive" data-name="Robert Taylor">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">RT</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">Robert Taylor</a>
+                                        <span class="patient-meta">P-1150 • Male • 18/01/1960</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-inactive">Inactive</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-completed">Completed</span>
+                            </td>
+                            <td>5</td>
+                            <td>240 Units</td>
+                            <td style="text-align: right;">
+                                <span style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">Treatment Paused</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 5 -->
+                        <tr class="patient-row" data-status="active" data-name="Karen Harris">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">KH</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">Karen Harris</a>
+                                        <span class="patient-meta">P-1201 • Female • 09/07/1985</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-active">Active</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-ordered">Ordered</span>
+                            </td>
+                            <td>4</td>
+                            <td>160 Units</td>
+                            <td style="text-align: right;">
+                                <a href="#" class="view-order-link" onclick="event.preventDefault(); alert('Redirecting to Active Order details...');">
+                                    <span>View Active Order</span>
+                                    <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem;"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- Row 6 -->
+                        <tr class="patient-row" data-status="active" data-name="William Clark">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">WC</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">William Clark</a>
+                                        <span class="patient-meta">P-1210 • Male • 30/10/1950</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-active">Active</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-canceled">Canceled</span>
+                            </td>
+                            <td>2</td>
+                            <td>80 Units</td>
+                            <td style="text-align: right;">
+                                <button class="btn-table-action btn-table-action-primary" onclick="alert('Reorder placed for William Clark.');">Reorder</button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 7 -->
+                        <tr class="patient-row" data-status="pending" data-name="Mary Lewis">
+                            <td>
+                                <div class="patient-profile-cell">
+                                    <div class="patient-initials-circle">ML</div>
+                                    <div class="patient-profile-info">
+                                        <a href="#" class="patient-name-link">Mary Lewis</a>
+                                        <span class="patient-meta">P-1240 • Female • 14/02/1977</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge-pill status-pending">Pending</span>
+                            </td>
+                            <td>
+                                <span class="badge-pill order-pending-treatment">Pending Treatment</span>
+                            </td>
+                            <td>1</td>
+                            <td>60 Units</td>
+                            <td style="text-align: right;">
+                                <button class="btn-table-action btn-table-action-outline" onclick="alert('Initial order placement screen loaded.');">Place Initial Order</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Client-Side Scripting Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleInfoBtn = document.getElementById('btn-toggle-info');
+            const infoBox = document.getElementById('info-alert-box');
+            const searchInput = document.getElementById('search-patients');
+            const filterStatus = document.getElementById('filter-status');
+            const patientRows = document.querySelectorAll('.patient-row');
+
+            // 1. Toggle guidelines display
+            if (toggleInfoBtn && infoBox) {
+                toggleInfoBtn.addEventListener('click', () => {
+                    const isCollapsed = infoBox.style.display === 'none';
+                    if (isCollapsed) {
+                        infoBox.style.display = 'block';
+                        toggleInfoBtn.querySelector('span').textContent = 'Show less';
+                        toggleInfoBtn.querySelector('i').className = 'fa-solid fa-chevron-up';
+                    } else {
+                        infoBox.style.display = 'none';
+                        toggleInfoBtn.querySelector('span').textContent = 'Show more';
+                        toggleInfoBtn.querySelector('i').className = 'fa-solid fa-chevron-down';
+                    }
+                });
+            }
+
+            // 2. Client-side Search & Filtering Function
+            const filterPatients = () => {
+                const query = searchInput.value.toLowerCase().trim();
+                const statusLimit = filterStatus.value;
+
+                patientRows.forEach(row => {
+                    const name = row.getAttribute('data-name').toLowerCase();
+                    const id = row.querySelector('.patient-meta').textContent.toLowerCase();
+                    const status = row.getAttribute('data-status');
+
+                    const matchesSearch = name.includes(query) || id.includes(query);
+                    const matchesStatus = (statusLimit === 'all') || (status === statusLimit);
+
+                    if (matchesSearch && matchesStatus) {
+                        row.style.display = 'table-row';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            };
+
+            if (searchInput) searchInput.addEventListener('input', filterPatients);
+            if (filterStatus) filterStatus.addEventListener('change', filterPatients);
+        });
+    </script>
+</body>
+</html>
